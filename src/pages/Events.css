@@ -1,0 +1,254 @@
+/* ============================================
+   EVENTS PAGES — SHARED STYLES
+   ============================================ */
+
+.events-section {
+    padding: 80px 0 100px;
+}
+
+/* Upcoming Events — List layout */
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.events-list.visible .event-detail-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.event-detail-card {
+    display: flex;
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    opacity: 0;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.event-detail-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--cranberry), var(--gold));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--transition-base);
+}
+
+.event-detail-card:hover {
+    border-color: var(--border-hover);
+    transform: translateX(8px);
+    box-shadow: var(--shadow-md);
+}
+
+.event-detail-card:hover::before {
+    transform: scaleY(1);
+}
+
+.event-detail-card__left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 80px;
+}
+
+.event-detail-card__icon {
+    font-size: 2.5rem;
+}
+
+.event-detail-card__status {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.event-detail-card__status--registration-open {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.event-detail-card__status--coming-soon {
+    color: var(--gold);
+    background: rgba(247, 168, 27, 0.1);
+    border: 1px solid rgba(247, 168, 27, 0.2);
+}
+
+.event-detail-card__status--planning {
+    color: var(--text-muted);
+    background: rgba(100, 116, 139, 0.1);
+    border: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.event-detail-card__content {
+    flex: 1;
+}
+
+.event-detail-card__category {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cranberry-light);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.event-detail-card__title {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.event-detail-card__meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.event-detail-card__meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--gold);
+}
+
+.event-detail-card__desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Past Events — Grid layout */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.events-grid.visible .past-event-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.past-event-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    opacity: 0;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.past-event-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cranberry), var(--gold));
+    transform: scaleX(0);
+    transition: transform var(--transition-base);
+}
+
+.past-event-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.past-event-card:hover::after {
+    transform: scaleX(1);
+}
+
+.past-event-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.past-event-card__icon {
+    font-size: 2rem;
+}
+
+.past-event-card__category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--cranberry-light);
+    font-weight: 600;
+    padding: 4px 12px;
+    background: rgba(155, 27, 48, 0.1);
+    border-radius: 50px;
+}
+
+.past-event-card__title {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.past-event-card__date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.past-event-card__desc {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.past-event-card__impact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 600;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .event-detail-card {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .event-detail-card__left {
+        flex-direction: row;
+        min-width: auto;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
